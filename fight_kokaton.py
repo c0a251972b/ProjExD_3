@@ -232,7 +232,7 @@ def main():
         for bomb in bombs:
             bomb.update(screen)
 
-        #score update
+        #score updateメソッドの呼び出し
         scores.update(screen)
         
         pg.display.update()
