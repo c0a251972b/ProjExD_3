@@ -94,7 +94,7 @@ class Beam:
         ビーム画像Surfaceを生成する
         引数 bird：ビームを放つこうかとん（Birdインスタンス）
         """
-        self.img = pg.load(f"fig/beam.png")
+        self.img = pg.image.load(f"fig/beam.png")
         self.rct = self.img.get_rect()
 
         self.rct.centery = bird.rct.centery
@@ -167,11 +167,18 @@ def main():
             time.sleep(1)
             return
 
+        if beam is not None:
+            if beam.rct.colliderect(bomb.rct):
+                beam = None
+                bomb = None
+                pg.display.update()
+
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
         if beam is not None:
-            beam.update(screen)   
-        bomb.update(screen)
+            beam.update(screen)  
+        if bomb is not None:
+            bomb.update(screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
