@@ -145,6 +145,22 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+#スコアブランチ
+class Score:
+    def __init__(self):
+        self.fonto = pg.font.Font(None, 50)
+
+        self.color = (0, 0, 255)
+        self.score = 0
+
+        self.img = self.fonto.render(f"Score:{self.score}", 0, self.color)
+        self.rct = self.img.get_rect()
+        self.rct.center = (100, HEIGHT - 50)  # 左下付近
+
+    def update(self, screen):
+        self.img = self.fonto.render(f"Score: {self.score}", 0, self.color)
+        screen.blit(self.img, self.rct)
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT)) 
@@ -156,6 +172,9 @@ def main():
     # 練習問題5：爆弾を5個生成する
     bombs =[
         Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
+
+    #scoreの初期化
+    scores = Score()
 
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
@@ -186,6 +205,8 @@ def main():
                     beam = None
                     bombs[i] = None
                     bird.change_img(6, screen)
+                    #score スコアアップ
+                    scores.score += 1
                     pg.display.update()
 
         bombs = [bomb for bomb in bombs if bomb is not None]
@@ -196,6 +217,10 @@ def main():
             beam.update(screen)  
         for bomb in bombs:
             bomb.update(screen)
+
+        #score update
+        scores.update(screen)
+        
         pg.display.update()
         tmr += 1
         clock.tick(50)
